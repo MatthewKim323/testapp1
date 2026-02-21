@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - Software Engineer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #004C8C;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        section {
+            padding: 20px;
+            background-color: white;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #004C8C;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Software Engineer Application</h1>
+    </header>
+
+    <!-- Application Form Section -->
+    <section>
+        <h2>Apply for the Software Engineer Position</h2>
+        <form id="application-form">
+            <!-- University Name -->
+            <label for="university">University Name:</label>
+            <input type="text" id="university" name="university" required>
+
+            <!-- Graduation Year -->
+            <label for="graduation_year">Year of Graduation:</label>
+            <input type="number" id="graduation_year" name="graduation_year" required>
+
+            <!-- Major -->
+            <label for="major">Major:</label>
+            <input type="text" id="major" name="major" required>
+
+            <!-- GPA -->
+            <label for="gpa">GPA:</label>
+            <input type="number" id="gpa" name="gpa" step="0.1" min="0" max="4.0" required>
+
+            <!-- Email -->
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <!-- Resume Upload -->
+            <label for="resume">Upload Resume (PDF only):</label>
+            <input type="file" id="resume" name="resume" accept=".pdf" required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>If you have any questions, feel free to reach out:</p>
+        <p><strong>Email:</strong> brendanjaesungc@gmail.com</p>
+        <p><strong>Phone:</strong> 949-239-5501</p>
+    </footer>
+
+    <script>
+        document.getElementById("application-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form from reloading the page
+
+            // Collect form data
+            var formData = new FormData(this);
+            var university = formData.get("university");
+            var graduation_year = formData.get("graduation_year");
+            var major = formData.get("major");
+            var gpa = formData.get("gpa");
+            var email = formData.get("email");
+
+            // Redirect to response page with form data as URL parameters
+            var responseUrl = "response.html?" +
+                "university=" + encodeURIComponent(university) + "&" +
+                "graduation_year=" + encodeURIComponent(graduation_year) + "&" +
+                "major=" + encodeURIComponent(major) + "&" +
+                "gpa=" + encodeURIComponent(gpa) + "&" +
+                "email=" + encodeURIComponent(email);
+
+            window.location.href = responseUrl; // Redirect to response page
+        });
+    </script>
+
+</body>
+</html>
