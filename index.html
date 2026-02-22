@@ -3,90 +3,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Engineer Job Posting</title>
+    <title>Software Engineer — Careers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #080b14;
+            --surface: #0e1220;
+            --border: #1d2535;
+            --text: #dce3f0;
+            --muted: #55627a;
+            --accent: #e8b84b;
+            --accent-dim: rgba(232, 184, 75, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
         }
-        header {
-            background-color: #004C8C;
-            color: white;
-            padding: 10px 0;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 48px;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 32px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .hero {
+            padding: 72px 48px 56px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(232,184,75,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-tag::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(52px, 6.5vw, 96px);
+            font-weight: 900;
+            line-height: 1.0;
+            color: #fff;
+            margin-bottom: 28px;
+        }
+        .hero h1 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            margin-top: 36px;
+        }
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .meta-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .meta-value {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            max-width: 1200px;
+        }
+        .main-col { padding: 52px 48px; border-right: 1px solid var(--border); }
+        .sidebar { padding: 52px 40px; }
+        .section { margin-bottom: 44px; }
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text);
+            opacity: 0.8;
+        }
+        .section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .section ul li {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.8;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.6;
+        }
+        .section ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+        .apply-card {
+            background: var(--accent-dim);
+            border: 1px solid rgba(232, 184, 75, 0.2);
+            border-radius: 10px;
+            padding: 32px;
             text-align: center;
+            margin-bottom: 36px;
         }
-        section {
-            padding: 20px;
-            background-color: white;
-            margin: 10px;
-            border-radius: 5px;
+        .apply-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 8px;
         }
-        h1, h2 {
-            color: #333;
+        .apply-card p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
         }
-        ul {
-            list-style-type: none;
-            padding-left: 0;
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #080b14;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 13px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+            letter-spacing: 0.02em;
         }
+        .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            padding: 10px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: color 0.2s, border-color 0.2s;
+            margin-top: 12px;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+        .sidebar-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .stat-value { font-size: 14px; color: var(--text); }
         footer {
-            background-color: #333;
-            color: white;
-            padding: 10px 0;
-            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 28px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        footer p {
-            margin: 5px 0;
+        footer p { font-size: 13px; color: var(--muted); }
+        footer a { color: var(--accent); text-decoration: none; font-size: 13px; }
+        footer a:hover { text-decoration: underline; }
+        @media (max-width: 800px) {
+            .layout { grid-template-columns: 1fr; }
+            .main-col { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 24px; }
+            .sidebar { padding: 40px 24px; }
+            nav, .hero { padding: 20px 24px; }
+            .hero-meta { flex-wrap: wrap; gap: 24px; }
+            footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
         }
     </style>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <h1>Software Engineer</h1>
-        <p>Location: New York, NY</p>
-    </header>
 
-    <!-- Job Posting Section -->
-    <section>
-        <h2>Job Summary</h2>
-        <p>We are looking for a motivated Software Engineer to join our growing team. As a software engineer, you'll develop and maintain our core applications and work closely with other teams to solve complex technical problems.</p>
+<nav>
+    <div class="nav-logo">acme_corp / careers</div>
+    <div class="nav-links">
+        <a href="submissions.html">Pipeline Log</a>
+        <a href="apply.html">Apply</a>
+    </div>
+</nav>
 
-        <h2>Responsibilities</h2>
-        <ul>
-            <li>Develop and maintain software applications.</li>
-            <li>Collaborate with cross-functional teams to design solutions.</li>
-            <li>Debug, test, and optimize code for performance and efficiency.</li>
-            <li>Participate in code reviews and contribute to team best practices.</li>
-        </ul>
+<div class="hero">
+    <div class="hero-tag">Open Position</div>
+    <h1>Software<br><em>Engineer</em></h1>
+    <div class="hero-meta">
+        <div class="meta-item">
+            <span class="meta-label">Location</span>
+            <span class="meta-value">New York, NY</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Type</span>
+            <span class="meta-value">Full-time</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Team</span>
+            <span class="meta-value">Engineering</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Experience</span>
+            <span class="meta-value">2+ years</span>
+        </div>
+    </div>
+</div>
 
-        <h2>Required Qualifications</h2>
-        <ul>
-            <li>Bachelor's degree in Computer Science or related field.</li>
-            <li>2+ years of experience in software development.</li>
-            <li>Proficiency in Python, Java, or C++.</li>
-            <li>Experience with version control (Git).</li>
-        </ul>
+<div class="layout">
+    <div class="main-col">
+        <div class="section">
+            <h2>Job Summary</h2>
+            <p>We are looking for a motivated Software Engineer to join our growing team. You'll develop and maintain our core applications and work closely with other teams to solve complex technical problems.</p>
+        </div>
+        <div class="section">
+            <h2>Responsibilities</h2>
+            <ul>
+                <li>Develop and maintain software applications.</li>
+                <li>Collaborate with cross-functional teams to design solutions.</li>
+                <li>Debug, test, and optimize code for performance and efficiency.</li>
+                <li>Participate in code reviews and contribute to team best practices.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Required Qualifications</h2>
+            <ul>
+                <li>Bachelor's degree in Computer Science or related field.</li>
+                <li>2+ years of experience in software development.</li>
+                <li>Proficiency in Python, Java, or C++.</li>
+                <li>Experience with version control (Git).</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Preferred Qualifications</h2>
+            <ul>
+                <li>Experience with web development frameworks.</li>
+                <li>Knowledge of cloud platforms (AWS, GCP, etc.).</li>
+            </ul>
+        </div>
+    </div>
 
-        <h2>Preferred Qualifications</h2>
-        <ul>
-            <li>Experience with web development frameworks.</li>
-            <li>Knowledge of cloud platforms (AWS, GCP, etc.).</li>
-        </ul>
+    <div class="sidebar">
+        <div class="apply-card">
+            <h3>Ready to Apply?</h3>
+            <p>Submit your application and tailored resume below.</p>
+            <a href="apply.html" class="btn">Apply Now</a><br>
+            <a href="submissions.html" class="btn-ghost">View submissions →</a>
+        </div>
+        <div class="sidebar-stat">
+            <span class="stat-label">Department</span>
+            <span class="stat-value">Engineering</span>
+        </div>
+        <div class="sidebar-stat">
+            <span class="stat-label">Experience</span>
+            <span class="stat-value">2+ years required</span>
+        </div>
+        <div class="sidebar-stat">
+            <span class="stat-label">Education</span>
+            <span class="stat-value">Bachelor's degree</span>
+        </div>
+        <div class="sidebar-stat">
+            <span class="stat-label">Contact</span>
+            <span class="stat-value">brendanjaesungc@gmail.com</span>
+        </div>
+    </div>
+</div>
 
-        <!-- Apply Now Button with redirect to apply.html -->
-        <a href="apply.html">
-            <button>Apply Now</button>
-        </a>
-    </section>
+<footer>
+    <p>© 2025 Acme Corp. All rights reserved.</p>
+    <a href="submissions.html">View Pipeline Log →</a>
+</footer>
 
-    <!-- Contact Information Section -->
-    <footer>
-        <h2>Contact Information</h2>
-        <p>If you have any questions, feel free to reach out:</p>
-        <p><strong>Email:</strong> brendanjaesungc@gmail.com</p>
-        <p><strong>Phone:</strong> 949-239-5501</p>
-    </footer>
 </body>
 </html>

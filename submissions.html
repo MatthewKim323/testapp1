@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Log — Submissions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080b14;
+            --surface: #0e1220;
+            --surface-2: #131825;
+            --border: #1d2535;
+            --text: #dce3f0;
+            --muted: #55627a;
+            --accent: #e8b84b;
+            --accent-dim: rgba(232, 184, 75, 0.08);
+            --green: #3ecf6a;
+            --green-dim: rgba(62, 207, 106, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 48px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 10;
+        }
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 28px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .page-header {
+            padding: 52px 48px 40px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+        .header-left {}
+        .page-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .page-tag::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+        }
+        .page-header h1 em { color: var(--accent); font-style: italic; }
+        .header-stats {
+            display: flex;
+            gap: 32px;
+            flex-shrink: 0;
+        }
+        .stat-block {
+            text-align: right;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-top: 4px;
+        }
+        /* Live indicator bar */
+        .live-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--green);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(62, 207, 106, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(62, 207, 106, 0); }
+        }
+        .refresh-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        /* Main content */
+        .main {
+            padding: 40px 48px;
+            max-width: 1100px;
+        }
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+        }
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.4;
+        }
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .empty-state p {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 320px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #080b14;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 13px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.88; }
+        /* Submission cards */
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .log-entry {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px 28px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px 28px;
+            align-items: start;
+            transition: border-color 0.2s;
+            margin-bottom: 12px;
+            animation: slideIn 0.3s ease both;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .log-entry:hover { border-color: rgba(232, 184, 75, 0.2); }
+        .entry-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            padding-top: 3px;
+            min-width: 28px;
+        }
+        .entry-body {}
+        .entry-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .entry-email {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .badge-received {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(62, 207, 106, 0.2);
+        }
+        .badge-resume {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border: 1px solid rgba(232, 184, 75, 0.2);
+        }
+        .entry-fields {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .field-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .field-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .field-value {
+            font-size: 13px;
+            color: var(--text);
+        }
+        .entry-time {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .time-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .entry-new {
+            border-color: rgba(62, 207, 106, 0.3) !important;
+            background: linear-gradient(to right, rgba(62, 207, 106, 0.04), var(--surface));
+        }
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 40px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (max-width: 800px) {
+            nav, .page-header, .live-bar, .main { padding-left: 24px; padding-right: 24px; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .header-stats { flex-direction: row; }
+            .stat-block { text-align: left; }
+            .log-entry { grid-template-columns: auto 1fr; }
+            .entry-time { grid-column: 2; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">acme_corp / pipeline log</div>
+    <div class="nav-links">
+        <a href="index.html">Posting</a>
+        <a href="apply.html">Apply</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="header-left">
+        <div class="page-tag">Real-time</div>
+        <h1>Submission<br><em>Pipeline</em></h1>
+    </div>
+    <div class="header-stats">
+        <div class="stat-block">
+            <div class="stat-num" id="total-count">—</div>
+            <div class="stat-label">Total Received</div>
+        </div>
+        <div class="stat-block">
+            <div class="stat-num" id="today-count">—</div>
+            <div class="stat-label">Today</div>
+        </div>
+    </div>
+</div>
+
+<div class="live-bar">
+    <div class="live-indicator">
+        <span class="live-dot"></span>
+        Live — auto-refreshing
+    </div>
+    <div class="refresh-info" id="last-updated">Fetching data...</div>
+</div>
+
+<div class="main">
+    <div id="log-container">
+        <div class="loading">
+            <div class="spinner"></div>
+            Loading submissions...
+        </div>
+    </div>
+</div>
+
+<script>
+    let knownIds = new Set();
+    let isFirst = true;
+
+    function formatDate(iso) {
+        const d = new Date(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function formatTime(iso) {
+        const d = new Date(iso);
+        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    function isToday(iso) {
+        const d = new Date(iso);
+        const n = new Date();
+        return d.getDate() === n.getDate() && d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+    }
+
+    async function fetchSubmissions() {
+        try {
+            const res = await fetch('/api/submissions');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            renderSubmissions(data);
+
+            const now = new Date();
+            document.getElementById('last-updated').textContent =
+                'Last updated ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch (e) {
+            document.getElementById('last-updated').textContent = 'Failed to fetch — retrying...';
+        }
+    }
+
+    function renderSubmissions(submissions) {
+        const container = document.getElementById('log-container');
+        const totalEl = document.getElementById('total-count');
+        const todayEl = document.getElementById('today-count');
+
+        totalEl.textContent = submissions.length;
+        todayEl.textContent = submissions.filter(s => isToday(s.timestamp)).length;
+
+        if (submissions.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>No submissions yet</h3>
+                    <p>Once your agent pipeline starts submitting applications, they'll appear here in real time.</p>
+                    <a href="apply.html" class="btn">Submit a test application</a>
+                </div>`;
+            isFirst = false;
+            return;
+        }
+
+        const newIds = new Set(submissions.map(s => s.id));
+
+        if (isFirst) {
+            // First load — render all at once
+            container.innerHTML = '<div class="log-list">' +
+                submissions.map((s, i) => buildCard(s, i + 1, false)).join('') +
+                '</div>';
+            submissions.forEach(s => knownIds.add(s.id));
+            isFirst = false;
+        } else {
+            // Subsequent loads — prepend new entries
+            const newEntries = submissions.filter(s => !knownIds.has(s.id));
+            newEntries.forEach(s => knownIds.add(s.id));
+
+            if (newEntries.length > 0) {
+                let list = container.querySelector('.log-list');
+                if (!list) {
+                    container.innerHTML = '<div class="log-list"></div>';
+                    list = container.querySelector('.log-list');
+                }
+                const totalNow = submissions.length;
+                newEntries.forEach((s, i) => {
+                    const el = document.createElement('div');
+                    el.innerHTML = buildCard(s, totalNow - i, true);
+                    const card = el.firstElementChild;
+                    list.prepend(card);
+                    // Re-number all entries
+                    const allEntries = list.querySelectorAll('.entry-index');
+                    allEntries.forEach((el, idx) => {
+                        el.textContent = String(totalNow - idx).padStart(2, '0');
+                    });
+                    // Remove "new" highlight after 4s
+                    setTimeout(() => card.classList.remove('entry-new'), 4000);
+                });
+            }
+        }
+    }
+
+    function buildCard(s, index, isNew) {
+        const resumeLabel = s.resumeFilename
+            ? `<span class="badge badge-resume">📄 ${escHtml(s.resumeFilename)}</span>`
+            : '';
+        return `
+        <div class="log-entry ${isNew ? 'entry-new' : ''}">
+            <div class="entry-index">${String(index).padStart(2, '0')}</div>
+            <div class="entry-body">
+                <div class="entry-top">
+                    <span class="entry-email">${escHtml(s.email)}</span>
+                    <span class="badge badge-received">✓ Received</span>
+                    ${resumeLabel}
+                </div>
+                <div class="entry-fields">
+                    ${s.university ? `<div class="field-item"><div class="field-label">University</div><div class="field-value">${escHtml(s.university)}</div></div>` : ''}
+                    ${s.major ? `<div class="field-item"><div class="field-label">Major</div><div class="field-value">${escHtml(s.major)}</div></div>` : ''}
+                    ${s.graduation_year ? `<div class="field-item"><div class="field-label">Grad Year</div><div class="field-value">${escHtml(String(s.graduation_year))}</div></div>` : ''}
+                    ${s.gpa ? `<div class="field-item"><div class="field-label">GPA</div><div class="field-value">${escHtml(String(s.gpa))}</div></div>` : ''}
+                </div>
+            </div>
+            <div class="entry-time">
+                <div class="time-display">
+                    ${formatDate(s.timestamp)}<br>${formatTime(s.timestamp)}
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function escHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // Initial fetch + poll every 8 seconds
+    fetchSubmissions();
+    setInterval(fetchSubmissions, 8000);
+</script>
+
+</body>
+</html>

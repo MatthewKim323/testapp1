@@ -3,77 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Response - Software Engineer</title>
+    <title>Application Received</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #080b14;
+            --surface: #0e1220;
+            --border: #1d2535;
+            --text: #dce3f0;
+            --muted: #55627a;
+            --accent: #e8b84b;
+            --green: #3ecf6a;
+            --green-dim: rgba(62, 207, 106, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        header {
-            background-color: #004C8C;
-            color: white;
-            padding: 10px 0;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 48px;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 28px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
+            padding: 80px 24px;
         }
-        section {
-            padding: 20px;
-            background-color: white;
-            margin: 10px;
-            border-radius: 5px;
+        .check-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--green-dim);
+            border: 1px solid rgba(62, 207, 106, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            font-size: 32px;
+            animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
-        h1, h2 {
-            color: #333;
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
-        footer {
-            background-color: #333;
-            color: white;
-            padding: 10px 0;
-            text-align: center;
+        .status-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--green);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: fadein 0.5s 0.2s ease both;
         }
-        .response-container {
-            margin-top: 20px;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 5px;
-            border: 1px solid #ccc;
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            animation: fadein 0.5s 0.3s ease both;
+        }
+        h1 em { color: var(--accent); font-style: italic; }
+        .subtitle {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 440px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            animation: fadein 0.5s 0.4s ease both;
+        }
+        .email-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 40px;
+            animation: fadein 0.5s 0.45s ease both;
+        }
+        .actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadein 0.5s 0.55s ease both;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #080b14;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 13px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            padding: 13px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+        .submission-id {
+            margin-top: 48px;
+            padding: 16px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            animation: fadein 0.5s 0.6s ease both;
+        }
+        .submission-id span { color: var(--text); }
+        @media (max-width: 600px) {
+            nav { padding: 20px 24px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header>
-        <h1>Your Application Response</h1>
-    </header>
+<nav>
+    <div class="nav-logo">acme_corp / careers</div>
+    <div class="nav-links">
+        <a href="index.html">Posting</a>
+        <a href="submissions.html">Pipeline Log</a>
+    </div>
+</nav>
 
-    <!-- Response Display Section -->
-    <section class="response-container">
-        <h2>Submitted Information:</h2>
-        <p><strong>University Name:</strong> <span id="response-university"></span></p>
-        <p><strong>Graduation Year:</strong> <span id="response-graduation-year"></span></p>
-        <p><strong>Major:</strong> <span id="response-major"></span></p>
-        <p><strong>GPA:</strong> <span id="response-gpa"></span></p>
-        <p><strong>Email:</strong> <span id="response-email"></span></p>
-    </section>
+<div class="hero">
+    <div class="check-ring">✓</div>
+    <div class="status-tag">
+        <span class="status-dot"></span>
+        Application Received
+    </div>
+    <h1>You're all<br><em>submitted.</em></h1>
+    <p class="subtitle">Your application has been logged and is in the pipeline. We'll review your materials and be in touch soon.</p>
+    <div class="email-display" id="confirm-email"></div>
+    <div class="actions">
+        <a href="submissions.html" class="btn">View Pipeline Log →</a>
+        <a href="index.html" class="btn-ghost">Back to posting</a>
+    </div>
+    <div class="submission-id" id="submission-id"></div>
+</div>
 
-    <!-- Footer Section -->
-    <footer>
-        <p>If you have any questions, feel free to reach out:</p>
-        <p><strong>Email:</strong> brendanjaesungc@gmail.com</p>
-        <p><strong>Phone:</strong> 949-239-5501</p>
-    </footer>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+    const id = params.get('id');
 
-    <script>
-        // Get parameters from the URL
-        const urlParams = new URLSearchParams(window.location.search);
-        document.getElementById("response-university").textContent = urlParams.get("university");
-        document.getElementById("response-graduation-year").textContent = urlParams.get("graduation_year");
-        document.getElementById("response-major").textContent = urlParams.get("major");
-        document.getElementById("response-gpa").textContent = urlParams.get("gpa");
-        document.getElementById("response-email").textContent = urlParams.get("email");
-    </script>
+    if (email) {
+        document.getElementById('confirm-email').textContent = 'Confirmation sent to ' + email;
+    }
+    if (id) {
+        document.getElementById('submission-id').innerHTML =
+            'Submission ID: <span>#' + id + '</span>';
+    }
+</script>
 
 </body>
 </html>

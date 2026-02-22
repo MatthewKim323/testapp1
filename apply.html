@@ -3,121 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Form - Software Engineer</title>
+    <title>Apply — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #080b14;
+            --surface: #0e1220;
+            --border: #1d2535;
+            --text: #dce3f0;
+            --muted: #55627a;
+            --accent: #e8b84b;
+            --accent-dim: rgba(232, 184, 75, 0.1);
+            --error: #e85b4b;
+            --error-dim: rgba(232, 91, 75, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
         }
-        header {
-            background-color: #004C8C;
-            color: white;
-            padding: 10px 0;
-            text-align: center;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 48px;
+            border-bottom: 1px solid var(--border);
         }
-        section {
-            padding: 20px;
-            background-color: white;
-            margin: 10px;
-            border-radius: 5px;
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
         }
-        h1, h2 {
-            color: #333;
+        .nav-back {
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        input, select {
+        .nav-back:hover { color: var(--text); }
+        .page-header {
+            padding: 56px 48px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .page-tag::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+        }
+        .page-header h1 em { color: var(--accent); font-style: italic; }
+        .form-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 52px 48px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .field { display: flex; flex-direction: column; gap: 8px; }
+        .field.full { grid-column: 1 / -1; }
+        label {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 13px 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
             width: 100%;
-            padding: 10px;
-            margin: 5px 0 15px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
         }
-        button {
-            padding: 10px 20px;
-            background-color: #004C8C;
-            color: white;
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232, 184, 75, 0.12);
+        }
+        input::placeholder { color: var(--muted); opacity: 0.6; }
+        .file-drop {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 7px;
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
+        }
+        .file-drop:hover, .file-drop.has-file {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .file-drop input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+        }
+        .file-drop-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .file-drop-label {
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .file-drop-label span { color: var(--accent); }
+        .file-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            margin-top: 6px;
+            display: none;
+        }
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 32px 0;
+        }
+        .submit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .submit-note {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: #080b14;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 14px 36px;
+            border-radius: 7px;
             border: none;
             cursor: pointer;
-            border-radius: 5px;
+            transition: opacity 0.2s, transform 0.15s;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-        footer {
-            background-color: #333;
-            color: white;
-            padding: 10px 0;
-            text-align: center;
+        .btn-submit:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+        .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .error-msg {
+            background: var(--error-dim);
+            border: 1px solid rgba(232,91,75,0.25);
+            border-radius: 7px;
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--error);
+            margin-top: 20px;
+            display: none;
+        }
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-wrapper { padding: 40px 24px; }
+            nav, .page-header { padding: 20px 24px; }
+            .submit-row { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header>
-        <h1>Software Engineer Application</h1>
-    </header>
+<nav>
+    <div class="nav-logo">acme_corp / careers</div>
+    <a href="index.html" class="nav-back">← Back to posting</a>
+</nav>
 
-    <!-- Application Form Section -->
-    <section>
-        <h2>Apply for the Software Engineer Position</h2>
-        <form id="application-form">
-            <!-- University Name -->
-            <label for="university">University Name:</label>
-            <input type="text" id="university" name="university" required>
+<div class="page-header">
+    <div class="page-tag">Application Form</div>
+    <h1>Apply for<br><em>Software Engineer</em></h1>
+</div>
 
-            <!-- Graduation Year -->
-            <label for="graduation_year">Year of Graduation:</label>
-            <input type="number" id="graduation_year" name="graduation_year" required>
+<div class="form-wrapper">
+    <form id="application-form">
+        <div class="form-grid">
+            <div class="field">
+                <label for="university">University</label>
+                <input type="text" id="university" name="university" placeholder="MIT, Stanford..." required>
+            </div>
+            <div class="field">
+                <label for="graduation_year">Graduation Year</label>
+                <input type="number" id="graduation_year" name="graduation_year" placeholder="2024" required>
+            </div>
+            <div class="field">
+                <label for="major">Major</label>
+                <input type="text" id="major" name="major" placeholder="Computer Science" required>
+            </div>
+            <div class="field">
+                <label for="gpa">GPA</label>
+                <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="4.0" placeholder="3.8" required>
+            </div>
+            <div class="field full">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field full">
+                <label>Resume (PDF only)</label>
+                <div class="file-drop" id="file-drop">
+                    <input type="file" id="resume" name="resume" accept=".pdf" required>
+                    <div class="file-drop-icon">📄</div>
+                    <div class="file-drop-label">Drop your PDF here or <span>browse</span></div>
+                    <div class="file-name" id="file-name"></div>
+                </div>
+            </div>
+        </div>
 
-            <!-- Major -->
-            <label for="major">Major:</label>
-            <input type="text" id="major" name="major" required>
+        <div class="divider"></div>
 
-            <!-- GPA -->
-            <label for="gpa">GPA:</label>
-            <input type="number" id="gpa" name="gpa" step="0.1" min="0" max="4.0" required>
+        <div class="submit-row">
+            <p class="submit-note">By submitting, you agree to our terms.<br>We'll be in touch within 5–7 business days.</p>
+            <button type="submit" class="btn-submit" id="submit-btn">Submit Application</button>
+        </div>
 
-            <!-- Email -->
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+        <div class="error-msg" id="error-msg">Something went wrong. Please try again.</div>
+    </form>
+</div>
 
-            <!-- Resume Upload -->
-            <label for="resume">Upload Resume (PDF only):</label>
-            <input type="file" id="resume" name="resume" accept=".pdf" required>
+<script>
+    // File drop UX
+    const fileInput = document.getElementById('resume');
+    const fileDrop = document.getElementById('file-drop');
+    const fileNameEl = document.getElementById('file-name');
 
-            <button type="submit">Submit Application</button>
-        </form>
-    </section>
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const name = this.files[0].name;
+            fileNameEl.textContent = '✓ ' + name;
+            fileNameEl.style.display = 'block';
+            fileDrop.classList.add('has-file');
+        }
+    });
 
-    <!-- Footer Section -->
-    <footer>
-        <p>If you have any questions, feel free to reach out:</p>
-        <p><strong>Email:</strong> brendanjaesungc@gmail.com</p>
-        <p><strong>Phone:</strong> 949-239-5501</p>
-    </footer>
+    // Form submission
+    document.getElementById('application-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
 
-    <script>
-        document.getElementById("application-form").addEventListener("submit", function(event) {
-            event.preventDefault(); // Prevent form from reloading the page
+        const submitBtn = document.getElementById('submit-btn');
+        const errorMsg = document.getElementById('error-msg');
 
-            // Collect form data
-            var formData = new FormData(this);
-            var university = formData.get("university");
-            var graduation_year = formData.get("graduation_year");
-            var major = formData.get("major");
-            var gpa = formData.get("gpa");
-            var email = formData.get("email");
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        errorMsg.style.display = 'none';
 
-            // Redirect to response page with form data as URL parameters
-            var responseUrl = "response.html?" +
-                "university=" + encodeURIComponent(university) + "&" +
-                "graduation_year=" + encodeURIComponent(graduation_year) + "&" +
-                "major=" + encodeURIComponent(major) + "&" +
-                "gpa=" + encodeURIComponent(gpa) + "&" +
-                "email=" + encodeURIComponent(email);
+        const formData = new FormData(this);
+        const resumeFile = formData.get('resume');
 
-            window.location.href = responseUrl; // Redirect to response page
-        });
-    </script>
+        const payload = {
+            university: formData.get('university'),
+            graduation_year: formData.get('graduation_year'),
+            major: formData.get('major'),
+            gpa: formData.get('gpa'),
+            email: formData.get('email'),
+            resumeFilename: resumeFile && resumeFile.name ? resumeFile.name : 'resume.pdf',
+        };
+
+        try {
+            const res = await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                window.location.href = 'response.html?id=' + data.entry.id + '&email=' + encodeURIComponent(payload.email);
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (err) {
+            errorMsg.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Application';
+        }
+    });
+</script>
 
 </body>
 </html>
